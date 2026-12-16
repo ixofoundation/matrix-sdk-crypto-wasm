@@ -1,0 +1,10 @@
+{
+  "name": "ixo-crypto-wasm-build-tools",
+  "private": true,
+  "description": "Pinned JS tools of the IXO crypto wasm build: the same Babel versions upstream's lockfile uses to make pkg/*.cjs.",
+  "dependencies": {
+    "@babel/cli": "7.28.6",
+    "@babel/core": "7.29.0",
+    "@babel/plugin-transform-modules-commonjs": "7.28.6"
+  }
+}

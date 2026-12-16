@@ -1,0 +1,42 @@
+# Pinned inputs of the IXO build of @matrix-org/matrix-sdk-crypto-wasm.
+# Sourced by ixo/build.sh (zsh). Change a value here, never in the script.
+
+# Upstream source: tag v18.9.2 of the wasm bindings (Apache-2.0).
+UPSTREAM_REPO=https://github.com/matrix-org/matrix-sdk-crypto-wasm
+UPSTREAM_TAG=v18.9.2
+UPSTREAM_COMMIT=d9d901fa9d54a25be986fbb87f6a3b749c83cff0
+UPSTREAM_VERSION=18.9.2
+
+# matrix-rust-sdk crates come from crates.io, pinned with checksums by the
+# Cargo.lock (the X.509 commit only removes packages from it): matrix-sdk-crypto
+# 0.19.1, matrix-sdk-common 0.19.1, matrix-sdk-indexeddb 0.19.1,
+# matrix-sdk-qrcode 0.19.1, ruma-common 0.20.0, vodozemac 0.11.2.
+# cargo is always run with --locked.
+
+# Rust: the compiler upstream used for the published 18.9.2 wasm (read from its
+# `producers` section: "rustc 1.99.1 (58cf8f9c3 2026-10-13)").
+RUST_TOOLCHAIN=1.99.1
+RUSTC_VERSION_LINE="rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+
+# wasm-bindgen CLI: must equal the wasm-bindgen crate in Cargo.lock (0.2.128).
+WASM_BINDGEN_VERSION=0.2.128
+WASM_BINDGEN_URL=https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.128/wasm-bindgen-0.2.128-aarch64-apple-darwin.tar.gz
+# No official checksum file is published; this is the hash of the file
+# downloaded on 12 Dec 2026 (trust on first use).
+WASM_BINDGEN_SHA256=67ba17f260977725c0b541b516dbb5153538140f079a900329fb6077661b47ab
+
+# binaryen (wasm-opt, wasm-metadce). Checksum equals the release's .sha256 file.
+BINARYEN_VERSION=version_124
+BINARYEN_URL=https://github.com/WebAssembly/binaryen/releases/download/version_124/binaryen-version_124-arm64-macos.tar.gz
+BINARYEN_SHA256=86a2c960ff62c6d2ea6009d1f89745c22c70100d394a095eab45eb941bdaa24c
+
+# The published package the IXO build is compared against (exports, glue,
+# layout) and benchmarked against. npm verifies this integrity on download.
+PUBLISHED_SPEC=@matrix-org/matrix-sdk-crypto-wasm@18.9.2
+PUBLISHED_INTEGRITY=sha512-GHeuSeb5Fj6Wg2+NE/WoLJJs9U3nOzttO+2sj7lOaS5gNBpGIksc48N/Q/kK/Z+Lxh7YMhopB7M8b6HyASXnGQ==
+
+# SHA-256 of pkg/matrix_sdk_crypto_wasm_bg.wasm of the tested build
+# (18.9.2-ixo.1, tested in both apps on 12 to 16 Dec 2026). The build fails if
+# its wasm differs. Change it only together with an intended source change,
+# after testing the new build.
+WASM_SHA256=7f804f910e71c924e5a331b3d23f249f22d6bd0f7d12165da656d980a37911e5

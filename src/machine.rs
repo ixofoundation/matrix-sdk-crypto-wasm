@@ -6,7 +6,6 @@ use std::{
     iter,
     ops::Deref,
     pin::{pin, Pin},
-    sync::Arc,
     time::Duration,
 };
 
@@ -23,7 +22,6 @@ use matrix_sdk_crypto::{
     olm::{BackedUpRoomKey, ExportedRoomKey},
     store::types::{Changes, DeviceChanges, IdentityChanges, SecretsInboxItem},
     types::{events::room_key_bundle::RoomKeyBundleContent, RoomKeyBackupInfo},
-    x509::RustRawX509Verifier,
     CryptoStoreError, EncryptionSyncChanges, MediaEncryptionInfo, OlmMachineBuilder,
 };
 use serde::{ser::SerializeSeq, Serialize, Serializer};
@@ -53,7 +51,7 @@ use crate::{
         SignatureVerification, StoredRoomKeyBundleData,
     },
     verification, vodozemac,
-    x509_signer::{wrap_x509_signer, X509SignFn, X509ValidityFn},
+    x509_signer::{X509SignFn, X509ValidityFn},
 };
 
 #[wasm_bindgen(typescript_custom_section)]
@@ -244,33 +242,16 @@ impl OlmMachine {
         let builder = OlmMachineBuilder::new(user_id.as_ref(), device_id.as_ref())
             .with_crypto_store(store_handle);
 
-        let builder = if let Some(ca_certs_pem) = ca_certs_pem {
-            builder.with_x509_verifier(Some(Arc::new(RustRawX509Verifier::new_from_pem_data(
-                &ca_certs_pem,
-            )?)))
-        } else {
-            builder
-        };
-
-        let builder = match (raw_x509_signer, raw_x509_validity) {
-            (Some(raw_x509_signer), Some(raw_x509_validity)) => {
-                // Wrap the provided X.509 signing function as a RawX509Signer
-                // to be used by the client to sign our
-                // identity.
-                //
-                // Note: if we are not on a WASM target, this function will
-                // panic, since we only support providing a
-                // signing function on WASM.
-                wrap_x509_signer(raw_x509_signer, raw_x509_validity, builder)
-            }
-            (Some(_), None) | (None, Some(_)) => {
-                return Err(JsError::new(
-                    "You must supply both a raw_x509_signer and raw_x509_validity, or neither."
-                        .into(),
-                ))
-            }
-            (None, None) => builder,
-        };
+        // IXO build: the X.509 identity verification stack is not compiled in.
+        // The parameters stay so the JS API is unchanged, but passing any of
+        // them is an error instead of being silently ignored.
+        if ca_certs_pem.is_some() || raw_x509_signer.is_some() || raw_x509_validity.is_some() {
+            return Err(JsError::new(
+                "X.509 identity verification is not included in this build of \
+                 @matrix-org/matrix-sdk-crypto-wasm (IXO build without the X.509 stack): \
+                 do not pass caCertsPem, x509Signer or x509Validity",
+            ));
+        }
 
         let inner = builder.build().await?;
         Ok(OlmMachine { inner, tracing_subscriber })
