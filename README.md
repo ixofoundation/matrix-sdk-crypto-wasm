@@ -1,3 +1,6 @@
+> **IXO build.** This is `ixofoundation/matrix-sdk-crypto-wasm`: upstream v18.9.2 without the X.509 stack and with
+> Rust tracing compiled out, same JS API. Read [IXO-FORK.md](IXO-FORK.md) first.
+
 # `matrix-sdk-crypto-wasm`
 
 Welcome to the [WebAssembly] + JavaScript binding for the Rust
