@@ -86,7 +86,7 @@ vergen-gitcl = { version = "1.0.8", features = ["build"] }
 [dependencies.matrix-sdk-crypto]
 version = "0.19.0"
 default-features = false
-features = ["js", "automatic-room-key-forwarding", "experimental-encrypted-state-events", "experimental-push-secrets", "experimental-x509-identity-verification", "rust-x509-verifier-impl"]
+features = ["js", "automatic-room-key-forwarding", "experimental-encrypted-state-events", "experimental-push-secrets"]
 
 [lints.rust]
 # Workaround for https://github.com/rustwasm/wasm-bindgen/issues/4283, while we work up the courage to upgrade
