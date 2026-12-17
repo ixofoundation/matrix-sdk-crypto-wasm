@@ -9,7 +9,9 @@ package, so it is a drop-in replacement and keeps the npm name.
 - This fork: https://github.com/ixofoundation/matrix-sdk-crypto-wasm, branch `v18.9.2-ixo`, release tag
   `v18.9.2-ixo.1`.
 - Used by the IXO matrix-js-sdk fork (https://github.com/ixofoundation/matrix-js-sdk, `v45.2.0-ixo.4`) in the IXO
-  Portal and the Yo wallet.
+  Portal, the Yo wallet and Jambo (ixofoundation/jambo). Jambo's build rewrites two lines of `index.mjs` (the wasm
+  URL, and the `initAsync` memo so a failed download can be retried) and fails if they change: tell its maintainers
+  before changing either.
 
 ## What changed and why
 
